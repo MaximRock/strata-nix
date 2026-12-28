@@ -1,19 +1,28 @@
+[Русский](README.ru.md) | **English**
+
 # strata-nix
+
+[![CI](https://github.com/MaximRock/strata-nix/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MaximRock/strata-nix/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/MaximRock/strata-nix?label=release)](https://github.com/MaximRock/strata-nix/releases/latest)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Unofficial Nix flake, package and NixOS / Home Manager modules for
 [Strata](https://github.com/Niko1221/Strata) — a local AI inference engine
-supporting Qwen4-35B-A3B, Meta Muse-Glimmer 1.5 30B and other Strata models.
+supporting Qwen4-35B-A3B, Meta Muse-Glimmer 1.5 30B,
+DeepSeek-V4.1-Flash-1214 and other Strata models.
 
 ## What is included
 
-- **`strata`** — the official Strata Terminal (Control `0.1.90`), running on
-  nixpkgs Python 3.12 with the same package set as upstream. The wrapper
-  unsets `HSA_OVERRIDE_GFX_VERSION` so Strata uses its native GPU architecture.
+- **`strata`** — the official Strata Terminal (Control `0.1.96`, Strata
+  `v0.2.44`), running on nixpkgs Python 3.12 with the same package set as
+  upstream. The wrapper unsets `HSA_OVERRIDE_GFX_VERSION` so Strata uses its
+  native GPU architecture.
 - **Engine packages** — generated from the official `strata-feed.json`:
-  45 Linux x86_64 packages for the main `strata-engine` and every shipped
-  model shape (`qwen4-35b-a3b`, `glimmer`, `hy4`, `inkling2`, `ling32`,
-  `nemochonk`) across NVIDIA CUDA 12/13, AMD HIP (`rx6000`, `rx7900`,
-  `rx9070`, `halo`) and Intel Arc SYCL.
+  54 Linux x86_64 packages for the main `strata-engine` and every shipped
+  model shape (`q4_lite` for Qwen4-35B-A3B, `glimmer`, `dsv41` for
+  DeepSeek-V4.1-Flash-1214, `hy4`, `inkling2`, `ling32`, `nemochonk`) across
+  NVIDIA CUDA 12/13, AMD HIP (`rx6000`, `rx7900`, `rx9070`, `halo`, plus a
+  generic HIP build for `ling32`) and Intel Arc SYCL.
 - **Modules** — `nixosModules.default` and `homeModules.default` for linking
   selected engine packages into Strata's components directory.
 - **Updater** — `scripts/update.sh`, CI checks and a weekly GitHub Action
@@ -134,7 +143,13 @@ Package names are `strata-<model|engine>-<backend>[-<variant>]`.
 | AMD Strix Halo | `hip-halo` | `strata-q4-lite-hip-halo` | `strata-glimmer-hip-halo` |
 | NVIDIA (older / CUDA 12) | `cuda-cuda12` | `strata-q4-lite-cuda-cuda12` | `strata-glimmer-cuda-cuda12` |
 | NVIDIA (CUDA 13) | `cuda-cuda13` | `strata-q4-lite-cuda-cuda13` | `strata-glimmer-cuda-cuda13` |
-| Intel Arc | `sycl` | `strata-q4-lite-sycl` | — |
+| Intel Arc | `sycl` | `strata-q4-lite-sycl` | `strata-glimmer-sycl` |
+
+Other model shapes follow the same naming, for example
+`strata-dsv41-hip-rx6000`, `strata-hy4-hip-rx6000`,
+`strata-inkling-hip-rx6000`, `strata-nemochonk-hip-rx6000` and
+`strata-engine-hip-rx6000`. Ling 3.2 Air ships a generic HIP build
+(`strata-ling32-hip`); Qwen4 also has a `strata-q4-lite-sycl-port` variant.
 
 See all packages:
 
@@ -142,10 +157,9 @@ See all packages:
 nix flake show github:MaximRock/strata-nix
 ```
 
-The `strata-engine-*` packages are the main engine for other Strata models
-(for example `strata-engine-hip-rx6000`). Each engine package exposes
-`passthru.componentRelPath`, `passthru.engineRelPath`, `passthru.componentId`
-and `passthru.shape`.
+The `strata-engine-*` packages are the main engine for other Strata models.
+Each engine package exposes `passthru.componentRelPath`,
+`passthru.engineRelPath`, `passthru.componentId` and `passthru.shape`.
 
 ## Models and storage
 
@@ -206,3 +220,7 @@ not part of this repository.
 
 The packaging code and modules in this repository are MIT licensed (see
 `LICENSE`). This project is not affiliated with the Strata project.
+
+---
+
+If this flake saved you time, consider starring the repository.

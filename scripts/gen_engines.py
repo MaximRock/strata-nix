@@ -25,6 +25,7 @@ SHAPE_COMPONENT = {
     None: "strata-engine",
     "q4_lite": "strata-q4-lite",
     "glimmer": "strata-glimmer",
+    "dsv41": "strata-dsv41",
     "hy4": "strata-hy4",
     "ling32": "strata-ling32",
     "nemochonk": "strata-nemochonk",

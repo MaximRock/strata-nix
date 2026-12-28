@@ -15,7 +15,7 @@
 }:
 
 let
-  releaseTag = "v0.2.38";
+  releaseTag = "v0.2.44";
 
   pythonEnv = python312.withPackages (
     ps: with ps; [
@@ -48,11 +48,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "strata";
-  version = "0.1.90";
+  version = "0.1.96";
 
   src = fetchurl {
     url = "https://github.com/Niko1221/Strata/releases/download/${releaseTag}/strata-control-${finalAttrs.version}-linux-x86_64.tar.gz";
-    hash = "sha256-gR4N+aVJ50stzF8+kG5y9qP+Z7EcAKKUpMSQD9FX5mQ=";
+    hash = "sha256-RO1lfSk30Yww2TRhZCnrgEVbACLOf5ywHcdxmmW/3Ig=";
   };
 
   sourceRoot = ".";
