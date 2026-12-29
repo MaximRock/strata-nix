@@ -180,6 +180,14 @@ strata launch --family qwen4-35b-a3b --model Compact \
 The Terminal also supports `--model-path` and `--data-dir` for model files you
 downloaded separately. Models are never added to the Nix store.
 
+## Performance
+
+Measured locally on an AMD RX 6600 8 GB (Qwen4-35B-A3B Compact, 64K context)
+with Strata Terminal 0.2.38 and the HIP `rx6000` engine: fresh 4K/16K/32K
+prompts at ~885–904 tok/s, agent decode median ~50 tok/s, plus a full 23-stage
+`mico` coding run. See [BENCHMARKS.md](BENCHMARKS.md) for hardware,
+configuration, results and reproduction commands.
+
 ## Updating
 
 The pins in `strata.nix` and `engines.json` are updated from the official
