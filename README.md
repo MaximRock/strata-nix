@@ -185,8 +185,10 @@ downloaded separately. Models are never added to the Nix store.
 Measured locally on an AMD RX 6600 8 GB (Qwen4-35B-A3B Compact, 64K context)
 with Strata Terminal 0.2.38 and the HIP `rx6000` engine: fresh 4K/16K/32K
 prompts at ~885–904 tok/s, agent decode median ~50 tok/s, plus a full 23-stage
-`mico` coding run. See [BENCHMARKS.md](BENCHMARKS.md) for hardware,
-configuration, results and reproduction commands.
+run of the local coding agent [mico](https://github.com/MaximRock/mico) on a
+demo site. See [BENCHMARKS.md](BENCHMARKS.md) (also
+[in Russian](BENCHMARKS.ru.md)) for hardware, configuration, results and
+reproduction commands.
 
 ## Updating
 

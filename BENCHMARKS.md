@@ -1,3 +1,5 @@
+[Русский](BENCHMARKS.ru.md) | **English**
+
 # Benchmarks
 
 Measurements of this flake on real hardware. Raw logs and agent sessions stay
@@ -43,13 +45,15 @@ Agent-session cache: **70.7%** cache hit over the 5 follow-up turns; only
 5 earlier-turn tokens per session had to be re-read. Total suite time: 283 s.
 Not measured: correctness, concurrency, thinking on.
 
-## Real agent workload: mico + Qwen4-35B-A3B Compact
+## Real agent workload: local coding agent mico + Qwen4-35B-A3B Compact
 
 A full 23-stage coding task: `monument-works-test` (Astro 7 + Tailwind 4
-demo site for a stone workshop), run with `mico` 0.5.0 and profile
-`strata-qwen4` (context 65536, input budget 40000, max tokens 4096,
-max steps 8). The session JSONL records every model call (`purpose: agent` or
-`chronicle`) with server `usage` and `timings`.
+demo site for a stone workshop). It was run with the small local coding agent
+[mico](https://github.com/MaximRock/mico) 0.5.0 and profile `strata-qwen4`
+(context 65536, input budget 40000, max tokens 4096, max steps 8). mico is a
+separate experimental project and is not part of this flake; it is used here
+only as a real local client. The session JSONL records every model call
+(`purpose: agent` or `chronicle`) with server `usage` and `timings`.
 
 | Metric | Value |
 | --- | --- |
